@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Primeiro riff</title>
+<meta name="claude:search" content="Aplicativo em português para aprender guitarra elétrica do zero. Dez aulas tocam numa guitarra desenhada na tela, com tablatura, andamento ajustável e um modo que espera a nota certa pelo microfone. Inclui acordes, treino de troca, afinador cromático, metrônomo e registro de prática. Visual vermelho-cereja com braço escuro; parecido com apps de aula de guitarra.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Shrikhand&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#160d0e);--ink:light-dark(#1d1011,#f8ecea);--soft:light-dark(#fbe9e8,#2a1618);--line:light-dark(#e3c3c2,#54302f);--mut:light-dark(#6d4a4a,#cba9a6);--red:light-dark(#a80f26,#7d0b1c);--link:light-dark(#a80f26,#ff8f97);--mint:#8ff0da}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+header,.top,.trans,main,#tabwrap,#msg{padding-inline:max(16px,calc(50vw - 620px))}
+header{background:var(--red);color:#fff;padding-top:14px;display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center;justify-content:space-between}
+header b{font:400 28px/1.1 Shrikhand,Georgia,serif}
+nav{display:flex;flex-wrap:wrap;gap:2px}
+nav a{color:#fff;text-decoration:none;font-weight:600;padding:10px 12px;border-radius:8px}
+nav a[aria-current]{background:#fff;color:#8a0c1f}
+#stage{background:var(--red);color:#fff;padding-block:14px 0}
+h1{font:400 clamp(32px,5vw,50px)/1.05 Shrikhand,Georgia,serif;margin:0}
+.top p{margin:6px 0 12px;max-width:62ch}
+#neck{overflow-x:auto;scrollbar-width:thin}#neck svg{display:block;width:100%;min-width:900px;max-height:380px}
+.trans{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding-block:14px}
+button,select{font:600 16px Figtree,system-ui,sans-serif;min-height:44px;border-radius:10px;border:1.5px solid currentColor;background:none;color:inherit;padding:8px 16px;cursor:pointer}
+select option{color:#111;background:#fff}
+button.go{background:var(--mint);color:#0d2a24;border-color:var(--mint);min-width:120px}
+:focus-visible{outline:3px solid var(--mint);outline-offset:2px;box-shadow:0 0 0 3px #1d1011}
+label{display:inline-flex;gap:8px;align-items:center;min-height:44px;font-weight:600}
+input[type=checkbox]{width:20px;height:20px;accent-color:#17705f}input[type=range]{width:150px;accent-color:var(--mint)}
+#bpmv{min-width:68px;font-variant-numeric:tabular-nums}
+#tabwrap{background:#1b0f10}#tab{overflow-x:auto;padding-block:10px}
+#msg{background:#1b0f10;color:var(--mint);margin:0;padding-block:0 12px;font-weight:600}#msg:empty{display:none}
+main{padding-block:clamp(24px,4vw,48px)}h2{font-size:28px;line-height:1.15;font-weight:800;margin:0 0 12px}h3{margin:28px 0 8px;font-size:19px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:clamp(24px,4vw,56px)}
+#list{list-style:none;margin:0;padding:0}#list a{display:flex;justify-content:space-between;gap:12px;padding:11px 12px;color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}
+#list a[aria-current]{background:var(--red);color:#fff;font-weight:800;border-radius:8px}#list small{font-size:14px;font-weight:600;flex:none}
+#steps{padding-left:22px;max-width:66ch}#steps li{margin-bottom:10px}
+.note{background:var(--soft);padding:14px 16px;border-radius:10px;max-width:66ch}
+.mut{color:var(--mut)}.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+#chords{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+#chords button{border-color:var(--line);padding:12px}#chords button[aria-pressed=true]{background:var(--soft);border-color:var(--link)}#chords svg{width:100%;max-width:120px;display:block;margin:4px auto 0}#chords b{font-size:20px}
+#big{font:400 clamp(90px,18vw,170px)/1 Shrikhand,Georgia,serif}
+#gauge{position:relative;height:56px;border-radius:10px;background:linear-gradient(90deg,var(--soft) 44%,var(--mint) 44% 56%,var(--soft) 56%);margin:12px 0}
+#needle{position:absolute;top:-6px;bottom:-6px;width:6px;margin-left:-3px;border-radius:3px;background:var(--link);left:50%}
+#strs button[aria-pressed=true]{background:var(--red);color:#fff}
+#beats{display:flex;gap:12px;margin:20px 0}#beats i{flex:1;height:110px;border-radius:12px;background:var(--soft)}#beats i.on{background:var(--link)}#beats i:first-child.on{background:#17a88c}
+#week{display:flex;gap:8px;align-items:end;height:130px;margin-top:8px;max-width:420px}#week div{flex:1;text-align:center;font-size:13px}#week i{display:block;background:var(--link);border-radius:4px 4px 0 0;min-height:3px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}#less{order:-1}}
+</style></head><body>
+<header><b>Primeiro riff</b><nav aria-label="Seções"><a href="#aulas">Aulas</a><a href="#acordes">Acordes</a><a href="#afinador">Afinador</a><a href="#metronomo">Metrônomo</a></nav></header>
+<section id="stage">
+<div class="top"><h1 id="title"></h1><p id="goal"></p></div>
+<div id="neck" tabindex="0" aria-label="Braço da guitarra, toque nas casas para ouvir"></div>
+<div class="trans"><button class="go" id="play">Tocar</button><label>Andamento <input type="range" id="bpm" min="40" max="160"><span id="bpmv"></span></label>
+<label class="ex"><input type="checkbox" id="loop">Repetir</label><label class="ex"><input type="checkbox" id="click">Clique</label><label class="ex"><input type="checkbox" id="ramp">+5 bpm por volta</label>
+<label class="ex"><input type="checkbox" id="names">Nomes das notas</label><label class="ex">Som <select id="tone"><option value="clean">Limpo</option><option value="drive">Distorção</option></select></label>
+<button id="wait" class="ex">Esperar minha nota</button></div>
+<div id="tabwrap"><div id="tab" tabindex="0" aria-label="Tablatura do exercício"></div></div><p id="msg" role="status"></p>
+</section>
+<main>
+<section id="v-aulas" class="two"><div><h2>Seu caminho</h2><p class="mut" id="prog"></p><ol id="list"></ol><h3>Minutos tocados na semana</h3><div id="week"></div></div>
+<div id="less"><h2>Como fazer</h2><ol id="steps"></ol><p class="note" id="tip"></p><p class="row"><button id="done"></button><button id="next">Próxima aula</button></p>
+<h3>Como ler a tablatura</h3><p>As seis linhas são as seis cordas. A de cima é a mais fina (mi agudo) e a de baixo é a mais grossa (mi grave), como quando você olha para a guitarra no colo. O número é a casa; 0 é corda solta. Nas bolinhas do braço, o número é o dedo: 1 indicador, 2 médio, 3 anelar, 4 mínimo. As setas mostram a palhetada: ↓ para baixo, ↑ para cima.</p></div></section>
+<section id="v-acordes"><h2>Toque num acorde para ouvir e ver no braço</h2><div id="chords"></div>
+<h3>Treinar a troca</h3><p>Escolha dois acordes. Cada um dura quatro tempos: comece devagar e só acelere quando a troca sair sem parar o ritmo.</p><p class="row"><label>De <select id="ca"></select></label><label>Para <select id="cb"></select></label><button id="swap">Montar treino</button></p>
+<p class="mut">Nos desenhos, a corda grossa fica à esquerda. x: não toque a corda. o: corda solta.</p></section>
+<section id="v-afinador" class="two"><div><div id="big" aria-live="off">Mi</div><p id="hz" class="mut">Afinação padrão: mi, lá, ré, sol, si, mi</p></div>
+<div><h2>Afinador</h2><div id="gauge" aria-hidden="true"><div id="needle"></div></div><p id="tmsg" role="status">Ligue o microfone e toque uma corda solta por vez.</p><p><button id="mic">Ligar microfone</button></p>
+<h3>Afinar de ouvido</h3><p>Toque numa corda para ouvir a nota de referência repetida. Gire a tarraxa até os dois sons pararem de “ondular”.</p><p class="row" id="strs"></p><p class="note">Se passou do ponto, solte a corda abaixo da nota e suba de novo: ela segura melhor a afinação.</p></div></section>
+<section id="v-metronomo"><h2>Metrônomo</h2><div id="beats"><i></i><i></i><i></i><i></i></div><p class="row"><button class="go" id="mplay">Iniciar</button><button id="m5">−5</button><b id="mb" style="font-size:40px;line-height:1"></b><button id="p5">+5</button><button id="tap">Marcar no toque</button></p><p>Um bom ponto de partida é 60 bpm. Quando tocar três vezes seguidas sem erro, suba 5.</p></section>
+</main>
+<script>{
+const $=i=>document.getElementById(i),OPEN=[0,64,59,55,50,45,40],PT=['Dó','Dó♯','Ré','Ré♯','Mi','Fá','Fá♯','Sol','Sol♯','Lá','Lá♯','Si'],SN=['','mi agudo','si','sol','ré','lá','mi grave'];
+const f0=m=>440*2**((m-69)/12),nm=m=>PT[((m%12)+12)%12];
+// Notação: corda-casa-dedo, + junta notas, /duração em tempos, m = abafado, r = pausa
+const rep=(s,n)=>Array(n).fill(s).join(' ');
+const bar=r=>{const a=`${r}-0+${r-1}-2-1/.5`,b=`${r}-0+${r-1}-4-3/.5`;return `${a} ${a} ${b} ${b} ${a} ${a} ${b} ${b}`};
+const CH={Em:['022000','023000'],Am:['x02210','002310'],E:['022100','023100'],A:['x02220','001230'],D:['xx0232','000132'],Dm:['xx0231','000231'],G:['320003','210003'],C:['x32010','032010'],F:['xx3211','003211'],B7:['x21202','021304'],E5:['02xxxx','010000'],A5:['x02xxx','001000'],D5:['xx02xx','000100'],G5:['35xxxx','130000']};
+const ch=(c,d)=>[...CH[c][0]].map((x,i)=>x=='x'?'':`${6-i}-${x}-${CH[c][1][i]}`).filter(Boolean).join('+')+'/'+d;
+const L=[
+['cordas','Conheça as seis cordas',60,'Tocar cada corda solta com som limpo, da mais grossa à mais fina.','6-0/1 5-0/1 4-0/1 3-0/1 2-0/1 1-0/1 1-0/2',['Sente-se com a guitarra apoiada na coxa e o braço um pouco levantado.','Segure a palheta entre o polegar e a lateral do indicador, com só a pontinha para fora.','Toque uma corda por vez, com movimento curto do pulso, não do braço.','Diga o nome de cada corda enquanto toca: mi, lá, ré, sol, si, mi.'],'Afine antes de começar. Tocar desafinado faz um exercício certo parecer errado.'],
+['palhetada','Palhetada alternada',60,'Alternar para baixo e para cima sem acelerar.',rep('6-0/.5',8)+' '+rep('5-0/.5',8),['Ligue o clique e bata o pé junto com ele.','Palhete para baixo no clique e para cima no meio, entre dois cliques.','Faça o mesmo movimento pequeno nos dois sentidos.','Apoie de leve o lado da mão perto da ponte para ter estabilidade.'],'Mão tensa cansa rápido. Se o antebraço queimar, pare, sacuda a mão e volte mais devagar.'],
+['quatro-dedos','Quatro dedos, quatro casas',60,'Dar um dedo para cada casa, da 5 à 8.',[6,5,4,3].map(s=>[1,2,3,4].map(k=>`${s}-${k+4}-${k}/1`).join(' ')).join(' '),['Coloque o polegar atrás do braço, mais ou menos na altura do dedo médio.','Aperte logo atrás do traste, não em cima dele: precisa de menos força.','Mantenha os dedos já usados no lugar até mudar de corda.','Se a corda zumbir, aproxime o dedo do traste antes de apertar mais.'],'Pontas dos dedos doloridas são normais no começo. Dor no pulso não é: pare e descanse.'],
+['primeiro-riff','Seu primeiro riff',70,'Tocar um riff de verdade com só duas cordas.','6-0/1 6-0/.5 6-3-3/.5 5-0/1 5-2-2/1 5-0/.5 6-3-3/.5 6-0/2 r/1',['Ouça uma vez inteira olhando o braço.','Toque os quatro primeiros tempos em repetição, a 50 bpm.','Junte a segunda metade e respeite a pausa: encoste a mão nas cordas para silenciar.','Mude o som para distorção quando estiver firme.'],'Repita curto e certo. Cinco minutos num trecho rendem mais que meia hora tropeçando no riff inteiro.'],
+['power-chords','Power chords',60,'Tocar os acordes de duas notas que movem o rock.','6-0+5-2-1/4 6-3-1+5-5-3/4 5-0+4-2-1/4 6-0+5-2-1/4',['Para E5 e A5, use uma corda solta e o indicador na casa 2.','Para G5, ponha o indicador na casa 3 da corda grossa e o anelar na casa 5 da corda ao lado.','Palhete só as duas cordas do acorde.','Encoste de leve o indicador nas cordas finas para elas não soarem.'],'O formato do G5 serve em qualquer casa. Na casa 5 da corda grossa, ele vira A5.'],
+['palm-mute','Abafar com a palma',70,'Conseguir aquele som fechado e pesado.',rep('6-0m/.5',6)+' 6-3-1+5-5-3/1 '+rep('6-0m/.5',6)+' 5-0+4-2-1/1',['Encoste a lateral da mão da palheta nas cordas, bem em cima da ponte.','Se a nota sumir, recue em direção à ponte. Se soar aberta, avance um pouco.','Toque abafado nas notas marcadas com PM na tablatura.','Levante a palma no acorde para ele abrir.'],'Use distorção: o contraste entre abafado e aberto aparece muito mais.'],
+['em-am','Primeiros acordes: Em e Am',60,'Trocar entre dois acordes sem perder o ritmo.',rep(ch('Em',1),4)+' '+rep(ch('Am',1),4),['Monte o Em e toque corda por corda para achar as que não soam.','Faça o mesmo com o Am, começando pela corda lá.','Troque sem tocar: monte, solte, monte o outro, dez vezes.','Agora com o clique, quatro batidas para baixo em cada um.'],'Os dedos médio e anelar andam juntos de uma corda para outra. Mova os dois como um bloco.'],
+['g-d-c','Três acordes: G, D e C',55,'Tocar a sequência usada em inúmeras músicas.',['G','D','C','G'].map(c=>rep(ch(c,2),2)).join(' '),['Treine só G para D até sair sem olhar, depois D para C.','No D, comece da corda ré. No C, comece da corda lá.','Tire os dedos um instante antes do tempo e chegue junto com o clique.','Se atrasar, siga em frente: não pare para corrigir.'],'Ajuste a troca mais difícil na aba Acordes e treine só ela por dois minutos.'],
+['pentatonica','Escala pentatônica de Lá menor',60,'Aprender o desenho onde nascem os solos de rock e blues.','6-5-1/1 6-8-4/1 5-5-1/1 5-7-3/1 4-5-1/1 4-7-3/1 3-5-1/1 3-7-3/1 2-5-1/1 2-8-4/1 1-5-1/1 1-8-4/1 2-5-1/1 3-5-1/1 4-7-3/2',['O indicador cuida da casa 5; anelar e mínimo, das casas 7 e 8.','Suba devagar com palhetada alternada.','Pare na última nota: é um Lá, o ponto de repouso da escala.','Depois, invente frases de três ou quatro notas dentro do mesmo desenho.'],'Deixe o clique tocando no metrônomo e improvise. Não existe nota errada dentro do desenho, só nota que pede outra.'],
+['blues','Blues de 12 compassos em Lá',80,'Tocar uma música inteira do começo ao fim.',[5,5,5,5,4,4,5,5,6,4,5,6].map(bar).join(' '),['O padrão é sempre o mesmo: dedo 1 na casa 2 duas vezes, dedo 3 na casa 4 duas vezes.','Comece na corda lá. Depois, o mesmo desenho desce para a corda ré e para a mi grave.','Decore a ordem: 4 de A, 2 de D, 2 de A, 1 de E, 1 de D, 1 de A, 1 de E.','Palhete tudo para baixo no início e use alternada quando acelerar.'],'Chame alguém para solar com a pentatônica da aula anterior: ela combina com este blues.']];
+const parse=s=>{let t=0;return s.split(' ').map(e=>{const [a,d]=e.split('/'),m=a.includes('m'),o={t,d:+d,m,n:a=='r'?[]:a.replace('m','').split('+').map(x=>{const [s,f,g]=x.split('-').map(Number);return{s,f,g:g||0}})};t+=o.d;return o})};
+// ---- estado salvo
+let S={done:{},days:{},bpm:{}};try{const x=JSON.parse(localStorage.getItem('riff1'));if(x)S={...S,...x}}catch{}
+let ref=null,tm;const persist=()=>{try{localStorage.setItem('riff1',JSON.stringify(S))}catch{}if(ref){clearTimeout(tm);tm=setTimeout(()=>ref.set(JSON.parse(JSON.stringify(S))).catch(()=>{}),1500)}};
+const today=(o=0)=>{const d=new Date;d.setDate(d.getDate()-o);return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
+// ---- som
+let ac,bus,shape,out;const cache={},live={};
+function audio(){if(!ac){ac=new(window.AudioContext||webkitAudioContext)();bus=ac.createGain();shape=ac.createWaveShaper();const cab=ac.createBiquadFilter();cab.frequency.value=4200;out=ac.createGain();bus.connect(shape).connect(cab).connect(out).connect(ac.destination);tone()}ac.resume();return ac}
+function tone(){if(!ac)return;const d=$('tone').value=='drive',c=new Float32Array(2049);for(let i=0;i<2049;i++){const x=i/1024-1;c[i]=d?Math.tanh(x*9):Math.tanh(x*1.2)}shape.curve=c;bus.gain.value=d?.9:.5;out.gain.value=d?.3:.8}
+function buf(m,mu){const k=m+(mu?'m':'');if(cache[k])return cache[k];const sr=ac.sampleRate,f=f0(m),N=Math.round(sr/f-.5),len=sr*(mu?.5:2.6)|0,b=ac.createBuffer(1,len,sr),y=b.getChannelData(0),dec=mu?.93:.9965;let p=0;for(let i=0;i<N;i++){p=.55*p+.45*(Math.random()*2-1);y[i]=p}
+ let av=0;for(let i=0;i<N;i++)av+=y[i]/N;for(let i=0;i<N;i++)y[i]=(y[i]-av)*1.4;
+ for(let i=N;i<len;i++)y[i]=dec*.5*(y[i-N]+(i-N?y[i-N-1]:0));for(let i=0;i<800;i++)y[len-1-i]*=i/800;return cache[k]={b,r:f*(N+.5)/sr}}
+function pluck(s,f,t,mu){audio();t=t||ac.currentTime;const q=buf(OPEN[s]+f,mu),n=ac.createBufferSource(),g=ac.createGain();n.buffer=q.b;n.playbackRate.value=q.r;g.gain.value=.55;n.connect(g).connect(bus);n.start(t);const o=live[s];if(o){o.g.gain.setTargetAtTime(0,t,.008);try{o.n.stop(t+.06)}catch{}}live[s]={n,g}}
+function hush(){for(const s in live){try{live[s].g.gain.cancelScheduledValues(0);live[s].g.gain.setTargetAtTime(0,ac.currentTime,.02);live[s].n.stop(ac.currentTime+.15)}catch{}delete live[s]}}
+function tick(t,hi){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=hi?1600:1050;g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.05);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.06)}
+// ---- braço
+const fx=n=>100+1700*(1-2**(-n/12)),sy=s=>78+(s-1)*28.8,px=f=>f?(fx(f-1)+fx(f))/2:66;
+{let h='<svg viewBox="0 -12 1400 324" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Guitarra elétrica com cordas e casas numeradas"><defs><linearGradient id="g1" x2="0" y2="1"><stop stop-color="#4a2a20"/><stop offset="1" stop-color="#2a1511"/></linearGradient><linearGradient id="g2" x2="1" y2="1"><stop stop-color="#3b3536"/><stop offset=".5" stop-color="#161213"/></linearGradient><linearGradient id="g3" y2="1" x2="0"><stop stop-color="#fff"/><stop offset="1" stop-color="#9a9a9e"/></linearGradient></defs>';
+h+='<path d="M1420 336H1230C1150 326 1105 292 1095 240H1186V60C1184 42 1162 36 1142 24C1118 8 1130-14 1172-14H1420Z" fill="url(#g2)" stroke="#f6ead2" stroke-width="6"/><path d="M0 40L60 60H100V240H60L0 262Z" fill="#1a1415"/><path d="M0 246H1186V256H0Z" fill="#0004"/><path d="M96 58H1186V242H96Z" fill="url(#g1)" stroke="#f6ead2" stroke-width="4"/>';
+for(const n of[3,5,7,9,12,15])h+=n==12?[105,195].map(y=>`<rect x="${px(12)-15}" y="${y-13}" width="30" height="26" rx="4" fill="#e9e2dc"/>`).join(''):`<rect x="${px(n)-16}" y="124" width="32" height="52" rx="5" fill="#e9e2dc" opacity=".85"/>`;
+for(let n=1;n<18;n++)h+=`<rect x="${fx(n)-2.5}" y="60" width="5" height="180" fill="url(#g3)"/>`;
+for(let n=1;n<13;n++)h+=`<text x="${px(n)}" y="282" text-anchor="middle" font-size="21" font-weight="600" fill="#fff">${n}</text>`;
+h+='<rect x="92" y="58" width="10" height="184" fill="#f6ead2"/><rect x="1236" y="50" width="78" height="200" rx="9" fill="url(#g3)"/>';for(let s=1;s<7;s++)h+=`<circle cx="1275" cy="${sy(s)}" r="7" fill="#777"/><path d="M0 ${sy(s)}H1400" stroke="#d9d4cd" stroke-width="${1+s*.55}"/><text x="16" y="${sy(s)+7}" font-size="19" font-weight="800" fill="#fff" stroke="#1a1415" stroke-width="5" paint-order="stroke">${nm(OPEN[s])}</text>`;
+h+='<g id="nms"></g><g id="dots"></g><g id="now"></g>';for(let s=1;s<7;s++)for(let f=0;f<13;f++)h+=`<rect data-s="${s}" data-f="${f}" x="${f?fx(f-1):40}" y="${sy(s)-14.4}" width="${f?fx(f)-fx(f-1):58}" height="28.8" fill="transparent" style="cursor:pointer"/>`;$('neck').innerHTML=h+'</svg>'}
+const dot=(n,on)=>`<g transform="translate(${px(n.f)} ${sy(n.s)})"><circle r="${on?16:12}" fill="${on?'#8ff0da':n.f?'#fff':'none'}" stroke="${on?'#0d2a24':'#fff'}" stroke-width="2.5" opacity="${on?1:.8}"/>${n.g?`<text text-anchor="middle" y="6.5" font-size="18" font-weight="800" fill="#1d1011">${n.g}</text>`:''}</g>`;
+const show=a=>{$('now').innerHTML=a.map(n=>dot(n,1)).join('')};
+const names=()=>{let h='';if($('names').checked)for(let s=1;s<7;s++)for(let f=1;f<13;f++)h+=`<text x="${px(f)}" y="${sy(s)+6}" text-anchor="middle" font-size="17" font-weight="600" fill="#fff" stroke="#2a1511" stroke-width="5" paint-order="stroke">${nm(OPEN[s]+f)}</text>`;$('nms').innerHTML=h};
+$('neck').onclick=e=>{const d=e.target.dataset;if(!d.s)return;const n={s:+d.s,f:+d.f,g:0};pluck(n.s,n.f);if(!run)show([n]);say(`Corda ${SN[n.s]}, ${n.f?'casa '+n.f:'solta'}: ${nm(OPEN[n.s]+n.f)}`)};
+const say=t=>$('msg').textContent=t;
+// ---- tablatura
+let ev=[],cur=null,view='',lesson=L[0],B=74;
+function drawTab(){const T=ev.reduce((a,e)=>a+e.d,0),K=$("tab").clientWidth;B=Math.max(74,(K-40)/T);const w=40+T*B;let h=`<svg width="${w}" height="160" style="display:block" font-family="Figtree,sans-serif" role="img" aria-label="Tablatura"><rect id="cur" y="18" width="32" height="118" rx="6" fill="#8ff0da" opacity="0"/>`;for(let s=1;s<7;s++)h+=`<path d="M0 ${12+s*18}H${w}" stroke="#8b6f6d"/>`;for(let b=4;b<=T;b+=4)h+=`<path d="M${b*B+8} 30V120" stroke="#cbb"/>`;
+ev.forEach((e,i)=>{const x=28+e.t*B;for(const n of e.n)h+=`<rect x="${x-9}" y="${3+n.s*18}" width="18" height="18" fill="#1b0f10"/><text x="${x}" y="${18+n.s*18}" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">${n.f}</text>`;if(e.n.length)h+=`<text x="${x}" y="150" text-anchor="middle" font-size="16" fill="#e9c9c6">${e.t%1?'↑':'↓'}</text>`;else h+=`<text x="${x}" y="150" text-anchor="middle" font-size="13" fill="#e9c9c6">pausa</text>`;if(e.m)h+=`<text x="${x}" y="16" text-anchor="middle" font-size="13" fill="#e9c9c6">PM</text>`});$('tab').innerHTML=h+'</svg>';
+const u={};ev.forEach(e=>e.n.forEach(n=>u[n.s+'-'+n.f]=n));$('dots').innerHTML=Object.values(u).map(n=>dot(n)).join('')}
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function mark(i){const e=ev[i];show(e.n);const c=$('cur'),x=28+e.t*B;if(c){c.setAttribute('x',x-16);c.setAttribute('opacity',.45)}const w=$('tab');if(x<w.scrollLeft+40||x>w.scrollLeft+w.clientWidth*.65)w.scrollTo({left:x-60,behavior:calm?'auto':'smooth'});const k=$('neck');if(k.scrollWidth>k.clientWidth&&e.n.length){const r=k.scrollWidth/1400,m=Math.max(...e.n.map(n=>px(n.f)))*r;if(m>k.scrollLeft+k.clientWidth-30||m<k.scrollLeft+30)k.scrollTo({left:m-k.clientWidth/2,behavior:calm?'auto':'smooth'})}}
+// ---- tocador
+let run=null;const bpm=()=>+$('bpm').value;
+function setB(v,save=1){v=Math.max(40,Math.min(160,Math.round(v)));$('bpm').value=v;$('bpmv').textContent=v+' bpm';$('mb').textContent=v;if(save){S.bpm[view=='metronomo'?'metro':cur]=v;persist()}}
+function start(metro){stop();audio();const E=metro?[0,1,2,3].map(t=>({t,d:1,n:[]})):ev,tot=E.reduce((a,e)=>a+e.d,0);
+ // eventos por posição: notas e cliques numa linha só
+ const line=E.map((e,i)=>({p:e.t,i}));for(let b=0;b<tot;b++)line.push({p:b,c:b});line.sort((a,b)=>a.p-b.p);
+ run={metro,k:0,q:[],t:ac.currentTime+.12,pos:0,t0:Date.now()};const r=run;if(!metro){for(let b=0;b<4;b++){tick(r.t+b*60/bpm(),!b);r.q.push({t:r.t+b*60/bpm(),say:'Prepare-se: '+(4-b)})}r.t+=240/bpm()}
+ const pump=()=>{while(r==run&&r.t<ac.currentTime+.15){if(r.k==line.length){r.t+=(tot-r.pos)*60/bpm();r.pos=0;r.k=0;if(!metro&&!$('loop').checked){r.q.push({t:r.t,end:1});r.t=1e9;break}if(!metro&&$('ramp').checked)setB(bpm()+5,0);if(r.t>=ac.currentTime+.15)break}
+  const x=line[r.k],tt=r.t+(x.p-r.pos)*60/bpm();if(tt>ac.currentTime+.15)break;r.t=tt;r.pos=x.p;r.k++;
+  if('c'in x){if(metro||$('click').checked)tick(tt,x.c%4==0);r.q.push({t:tt,beat:x.c%4})}else if(!metro){const e=E[x.i],up=e.t%1;if(!e.n.length)for(const s in live)live[s].g.gain.setTargetAtTime(0,tt,.01);[...e.n].sort((a,b)=>up?a.s-b.s:b.s-a.s).forEach((n,j)=>pluck(n.s,n.f,tt+j*.012,e.m));r.q.push({t:tt,i:x.i})}}};
+ r.iv=setInterval(pump,25);pump();const fr=()=>{if(r!=run)return;while(r.q[0]&&r.q[0].t<=ac.currentTime){const x=r.q.shift();if(x.end)return stop();if(x.say)say(x.say);if('i'in x){say('');mark(x.i)}if('beat'in x&&metro)[...$('beats').children].forEach((n,j)=>n.classList.toggle('on',j==x.beat))}requestAnimationFrame(fr)};fr();$('play').textContent=$('mplay').textContent='Parar'}
+function stop(){if(!run)return;clearInterval(run.iv);const s=(Date.now()-run.t0)/60000;if(s>.05){S.days[today()]=(S.days[today()]||0)+s;persist();week()}run=null;hush();say('');$('play').textContent='Tocar';$('mplay').textContent='Iniciar';for(const n of $('beats').children)n.classList.remove('on')}
+// ---- microfone: YIN
+function yin(x,sr){const W=x.length>>1,M=Math.min(W,sr/70|0),d=new Float32Array(M+1);let sum=0,e=0;for(let i=0;i<x.length;i++)e+=x[i]*x[i];const rms=Math.sqrt(e/x.length);if(rms<.004)return{rms,f:0};d[0]=1;let raw=[0];for(let t=1;t<=M;t++){let s=0;for(let i=0;i<W;i++){const v=x[i]-x[i+t];s+=v*v}raw[t]=s;sum+=s;d[t]=sum?s*t/sum:1}
+ for(let t=sr/1100|0;t<M;t++)if(d[t]<.15){while(t+1<M&&d[t+1]<d[t])t++;const a=raw[t-1],b=raw[t],c=raw[t+1],k=a+c-2*b,o=k?(a-c)/(2*k):0;return{rms,f:sr/(t+o)}}return{rms,f:0}}
+let mic=null;async function openMic(cb){closeMic();audio();const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});const an=ac.createAnalyser();an.fftSize=4096;const src=ac.createMediaStreamSource(st);src.connect(an);const x=new Float32Array(4096);mic={st,src,iv:setInterval(()=>{an.getFloatTimeDomainData(x);cb(yin(x,ac.sampleRate))},70)}}
+function closeMic(){if(mic){clearInterval(mic.iv);mic.st.getTracks().forEach(t=>t.stop());mic.src.disconnect();mic=null}$('mic').textContent='Ligar microfone';$('wait').textContent='Esperar minha nota'}
+const micErr=e=>e&&e.name=='NotFoundError'?'Nenhum microfone encontrado neste aparelho.':'Microfone indisponível ou não autorizado. Tente abrir a página no navegador do computador.';
+$('mic').onclick=async()=>{if(mic)return closeMic();ref0(0);const h=[];try{await openMic(({f})=>{if(!f)return;h.push(f);if(h.length>5)h.shift();const g=[...h].sort((a,b)=>a-b)[h.length>>1],m=69+12*Math.log2(g/440);let s=1;for(let i=2;i<7;i++)if(Math.abs(m-OPEN[i])<Math.abs(m-OPEN[s]))s=i;const c=(m-OPEN[s])*100;$('big').textContent=nm(OPEN[s]);$('hz').textContent=`Corda ${SN[s]}: ${g.toFixed(1)} Hz, alvo ${f0(OPEN[s]).toFixed(1)} Hz`;$('needle').style.left=50+Math.max(-50,Math.min(50,c))+'%';$('tmsg').textContent=Math.abs(c)<6?'Afinada.':c<0?'Está baixa: aperte a tarraxa.':'Está alta: solte a tarraxa.'});$('mic').textContent='Desligar microfone';$('tmsg').textContent='Ouvindo. Toque uma corda solta.'}catch(e){closeMic();$('tmsg').textContent=micErr(e)+' Você ainda pode afinar de ouvido abaixo.'}};
+$('wait').onclick=async()=>{if(mic){closeMic();return say('')}stop();let i=0,prev=0,fresh=true,hit=0;const go=()=>{while(ev[i]&&!ev[i].n.length)i++;if(!ev[i]){closeMic();return say('Você tocou tudo. Agora tente junto com o andamento.')}mark(i);const n=ev[i].n[0];say(`Sua vez: corda ${SN[n.s]}, ${n.f?'casa '+n.f:'solta'}`)};
+ try{await openMic(({f,rms})=>{if(rms>prev*1.35)fresh=true;prev=rms;if(!f||!ev[i])return;const m=69+12*Math.log2(f/440),n=ev[i].n[0];hit=Math.abs(m-OPEN[n.s]-n.f)<.5?hit+1:0;if(hit>1&&fresh){const was=OPEN[n.s]+n.f;i++;hit=0;const y=ev[i]&&ev[i].n[0];fresh=!!y&&OPEN[y.s]+y.f!=was;go()}});$('wait').textContent='Parar de ouvir';go()}catch(e){closeMic();say(micErr(e))}};
+// ---- referência de ouvido
+let rs=0,ri;function ref0(s){clearInterval(ri);if(rs&&ac)hush();rs=s==rs?0:s;if(rs){closeMic();const p=()=>pluck(rs,0);p();ri=setInterval(p,2400);$('big').textContent=nm(OPEN[rs]);$('hz').textContent=`Corda ${SN[rs]}: ${f0(OPEN[rs]).toFixed(1)} Hz`}[...$('strs').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s==rs))}
+$('strs').innerHTML=[6,5,4,3,2,1].map(s=>`<button data-s="${s}" aria-pressed="false">${SN[s][0].toUpperCase()+SN[s].slice(1)}</button>`).join('');$('strs').onclick=e=>e.target.dataset.s&&ref0(+e.target.dataset.s);
+// ---- acordes
+const dia=c=>{const [fr,fi]=CH[c];let h='<svg viewBox="0 0 120 130" aria-hidden="true" fill="none" stroke="currentColor"><path d="M15 25H105" stroke-width="5"/>';for(let i=0;i<6;i++)h+=`<path d="M${15+i*18} 25V125"/><path d="M15 ${25+i*20}H105"/>`;[...fr].forEach((x,i)=>{const X=15+i*18;h+=x=='x'||x=='0'?`<text x="${X}" y="17" text-anchor="middle" font-size="15" fill="currentColor" stroke="none">${x=='x'?'x':'o'}</text>`:`<circle cx="${X}" cy="${15+x*20}" r="8.5" fill="var(--link)" stroke="none"/><text x="${X}" y="${20+x*20}" text-anchor="middle" font-size="13" font-weight="800" fill="var(--bg)" stroke="none">${fi[i]}</text>`});return h+'</svg>'};
+$('chords').innerHTML=Object.keys(CH).map(c=>`<button data-c="${c}" aria-pressed="false"><b>${c}</b>${dia(c)}</button>`).join('');
+const load=(id,t,g,s,b)=>{stop();closeMic();cur=id;ev=parse(s);$('title').textContent=t;$('goal').textContent=g;setB(S.bpm[id]||b,0);$('wait').hidden=ev.some(e=>e.n.length>1);say('');$('now').innerHTML='';drawTab();$('tab').scrollLeft=$('neck').scrollLeft=0};
+$('chords').onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=b.dataset.c;load('ac-'+c,'Acorde '+c,'Toque as cordas uma a uma. Todas as marcadas devem soar limpas.',ch(c,4),60);for(const x of $('chords').children)x.setAttribute('aria-pressed',x==b);audio();[...ev[0].n].forEach((n,j)=>pluck(n.s,n.f,ac.currentTime+.02+j*.03));mark(0)};
+$('ca').innerHTML=$('cb').innerHTML=Object.keys(CH).map(c=>`<option>${c}</option>`).join('');$('ca').value='G';$('cb').value='D';
+const swap=()=>{const a=$('ca').value,b=$('cb').value;load('troca',`Troca: ${a} e ${b}`,'Quatro batidas em cada acorde, sem parar.',rep(ch(a,1),4)+' '+rep(ch(b,1),4),50);$('loop').checked=true;for(const x of $('chords').children)x.setAttribute('aria-pressed',false)};$('swap').onclick=()=>{swap();$('stage').scrollIntoView({behavior:calm?'auto':'smooth'})};
+// ---- aulas
+const ok=id=>S.done[id]&&S.done[id].v;
+function list(){const n=L.filter(l=>ok(l[0])).length;$('prog').textContent=n==L.length?'Todas as aulas concluídas.':`${n} de ${L.length} aulas concluídas`;$('list').innerHTML=L.map(l=>`<li><a href="#aula-${l[0]}" ${l==lesson?'aria-current="true"':''}><span>${l[1]}</span><small>${ok(l[0])?'Feita ✓':''}</small></a></li>`).join('');$('done').textContent=ok(lesson[0])?'Desmarcar aula':'Marcar como feita';$('next').hidden=lesson==L[L.length-1]}
+function week(){const a=[6,5,4,3,2,1,0].map(o=>{const d=new Date;d.setDate(d.getDate()-o);return[S.days[today(o)]||0,d.toLocaleDateString('pt-BR',{weekday:'short'}).replace('.','')]}),m=Math.max(5,...a.map(x=>x[0]));$('week').innerHTML=a.map(([v,d])=>`<div>${v?Math.max(1,Math.round(v)):''}<i style="height:${v/m*80}px"></i>${d}</div>`).join('')}
+$('done').onclick=()=>{S.done[lesson[0]]={v:!ok(lesson[0]),t:Date.now()};persist();list()};$('next').onclick=()=>{location.hash='aula-'+L[L.indexOf(lesson)+1][0];scrollTo(0,0)};
+function route(){stop();closeMic();if(rs)ref0(rs);const h=location.hash.slice(1),v=['acordes','afinador','metronomo'].includes(h)?h:'aulas';view=v;for(const s of document.querySelectorAll('main>section'))s.hidden=s.id!='v-'+v;$('stage').hidden=v=='afinador'||v=='metronomo';for(const a of document.querySelectorAll('nav a')){if(a.hash=='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+ if(v=='aulas'){lesson=L.find(l=>'aula-'+l[0]==h)||L.find(l=>!ok(l[0]))||L[0];load(lesson[0],lesson[1],lesson[3],lesson[4],lesson[2]);$('steps').innerHTML=lesson[5].map(x=>`<li>${x}</li>`).join('');$('tip').textContent=lesson[6];list();week()}else if(v=='acordes')swap();else if(v=='metronomo')setB(S.bpm.metro||60,0)}
+$('play').onclick=()=>{if(run)return stop();closeMic();start()};$('mplay').onclick=()=>run?stop():start(1);$('bpm').oninput=()=>setB(bpm());$('m5').onclick=()=>setB(bpm()-5);$('p5').onclick=()=>setB(bpm()+5);$('tone').onchange=tone;$('names').onchange=names;
+let taps=[];$('tap').onclick=()=>{const n=performance.now();if(taps.length&&n-taps[taps.length-1]>2000)taps=[];taps.push(n);taps=taps.slice(-5);if(taps.length>1)setB(6e4*(taps.length-1)/(n-taps[0]))};
+addEventListener('keydown',e=>{if(e.key==' '&&!/BUTTON|INPUT|SELECT|A/.test(e.target.tagName)&&view!='afinador'){e.preventDefault();$(view=='metronomo'?'mplay':'play').click()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();closeMic();if(rs)ref0(rs)}});
+$('loop').checked=$('click').checked=true;addEventListener('hashchange',route);route();window._yin=yin;
+(async()=>{try{if(!window.claude?.use)return;const [db,us]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!us)return;const id=await us.id();if(!id)return;const r=db.doc('data/users/'+id+'/progresso'),s=await r.get();if(s.metadata?.fromCache)return;if(s.exists){const o=s.data();for(const k in o.done||{})if(!S.done[k]||o.done[k].t>S.done[k].t)S.done[k]={...o.done[k]};for(const k in o.days||{})S.days[k]=Math.max(S.days[k]||0,o.days[k]);S.bpm={...o.bpm,...S.bpm}}ref=r;list();week()}catch{}})();
+}</script></body></html>
